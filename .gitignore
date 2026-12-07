@@ -1,0 +1,15 @@
+# inputs and outputs are never committed (docs/DATA_FORMAT.md)
+/manifests/
+/results/
+/data/
+/checkpoints/
+/third_party/
+/logs/
+# secrets
+.env
+*.key
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/

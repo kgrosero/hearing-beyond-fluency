@@ -1,0 +1,55 @@
+name: fdb_gen_v2
+outputs:
+  train: manifests/source/fdb_train_v2.jsonl
+  dev: manifests/source/fdb_dev_v1.jsonl
+test_manifests:
+  fdb_v3: manifests/source/fdb_v3_v1.jsonl
+  fdb_access_test_v2: manifests/source/fdb_access_test_v2.jsonl
+block_level: function_sequence
+seed: 20261114
+partition_salt: fdb_gen_v2
+dev_frac: {default: 0.15, name_token: 0.15, street: 0.15, time: 0.2, card: 0.2, neighborhood: 0.2, specialty: 0.2,
+           device: 0.2, product: 0.15, context: 0.25, unsupported: 0.25}
+grammar:
+  n_calls: [0.36, 0.38, 0.26]
+  p_chain_skeleton: 0.35
+  p_chain: 0.5
+  p_same_domain: 0.6
+  w_new_tool: 1.7
+  w_repeat: 0.35
+  p_pharmacy_city: 0.7
+  p_max_price: 0.5
+  p_omit_default: 0.3
+  p_return_ride: 0.6
+  p_self_correction: 0.25
+  p_second_correction: 0.15
+  p_unsupported: 0.08
+  p_feature: {FILLER: 0.25, PAUSE: 0.25, HESITATION: 0.15, FALSE_START: 0.15}
+  p_context: 0.5
+  style:
+    fillers: [0, 2]
+    pauses: [0, 2]
+    feature_extra: 2
+    words_base: 9
+    words_per_value: 6
+    words_per_feature: 8
+n_plans:
+  dev: {fdb12: 240, access20: 125}
+  train: {fdb12: 2300, access20: 2350}
+target:
+  dev: {fdb12: 200, access20: 100}
+  train: {fdb12: 2000, access20: 2000}
+attempts: 4
+n_style_examples: 3
+similarity_drop: 0.8
+llm:
+  hf_id: Qwen/Qwen3.8-27B-FP8
+  served_name: qwen3.8-27b
+  vllm_args: ["--max-model-len", "8192", "--gpu-memory-utilization", "0.90", "--max-num-seqs", "48",
+              "--reasoning-parser", "qwen3", "--limit-mm-per-prompt", '{"image": 0, "video": 0}']
+generation:
+  temperature: 0.9
+  top_p: 0.95
+  max_tokens: 700
+  chat_template_kwargs: {enable_thinking: false}
+concurrency: 48

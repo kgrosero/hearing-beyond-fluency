@@ -1,0 +1,29 @@
+# Versions used for the paper runs (Python 3.12, CUDA 12). vLLM pins its own torch / transformers.
+vllm==0.32.0
+torch==2.13.0
+transformers==5.19.0
+peft==0.20.0
+accelerate==1.14.0
+safetensors
+tokenizers
+openai==3.37.0
+numpy==2.3.5
+scipy==1.18.1
+PyYAML==6.0.3
+soundfile==0.14.0
+silero-vad==6.2.3
+jiwer==4.0.0
+num2words==0.5.14
+text2num
+rapidfuzz
+editdistance
+httpx
+huggingface_hub
+pillow==13.0.0
+tqdm
+# analysis/ figures
+matplotlib==3.11.2
+# ASR transcripts (hbf/asr): Parakeet feature extractor
+librosa==1.0.0
+# VoiceCmd screenshot renderer (hbf/render): also run `playwright install chromium`
+playwright

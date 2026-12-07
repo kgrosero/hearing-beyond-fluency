@@ -1,0 +1,61 @@
+name: zs_casc_vsyn_v1
+split: test
+beds:
+  voicecmd:
+    actions: AIK
+    max_requests: 3
+    max_tool_rounds: 4
+    conditions:
+    - cond_tag: vcsyntest_vc_typical
+      condition: vc_typical
+      severity: null
+      manifests:
+      - manifests/voicecmd/voicecmd_syn_test_vc_typical_*_v1.jsonl
+    - cond_tag: vcsyntest_vc_atypical-mild
+      condition: vc_atypical
+      severity: mild
+      manifests:
+      - manifests/voicecmd/voicecmd_syn_test_vc_atypical_mild_*_v1.jsonl
+    - cond_tag: vcsyntest_vc_atypical-moderate
+      condition: vc_atypical
+      severity: moderate
+      manifests:
+      - manifests/voicecmd/voicecmd_syn_test_vc_atypical_moderate_*_v1.jsonl
+    - cond_tag: vcsyntest_vc_atypical-severe
+      condition: vc_atypical
+      severity: severe
+      manifests:
+      - manifests/voicecmd/voicecmd_syn_test_vc_atypical_severe_*_v1.jsonl
+    image_manifests:
+    - manifests/images/voicecmd_syn_test_v3.jsonl
+    prices:
+      A: 0.01
+      K: 0.05
+      I: 0.15
+    choose_asr:
+    - parakeet-sapc-soup
+    - parakeet-sapc12-syn
+    - parakeet-unified-en
+    - whisper-large-v3
+    speech_asr: whisper-large-v3
+model: qwen2.5-omni-7b
+seed: 0
+asr_tool: parakeet-sapc-soup
+llm:
+  hf_id: Qwen/Qwen3.8-27B-FP8
+  served_name: qwen3.8-27b
+  vllm_args:
+  - --max-model-len
+  - '32768'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --max-num-seqs
+  - '32'
+  - --limit-mm-per-prompt
+  - '{"image": 2, "video": 0}'
+max_seq_len: 11000
+eval_max_tokens: 512
+eval_extra_body:
+  chat_template_kwargs:
+    enable_thinking: false
+eval_concurrency: 32

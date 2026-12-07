@@ -1,0 +1,119 @@
+name: voicecmd_grpo_r5_v3
+split: train
+beds:
+  voicecmd:
+    actions: AIK
+    max_requests: 3
+    max_tool_rounds: 4
+    exclude_screen2_misses: true
+    conditions:
+    - cond_tag: vcsyntrain_vc_typical
+      condition: vc_typical
+      severity: null
+      manifests:
+      - $DATA_DIR/rl_oracle/r5_voicecmd_sft_v1/plan_manifest_vcsyntrain_vc_typical.jsonl
+    - cond_tag: vcsyntrain_vc_atypical-mild
+      condition: vc_atypical
+      severity: mild
+      manifests:
+      - $DATA_DIR/rl_oracle/r5_voicecmd_sft_v1/plan_manifest_vcsyntrain_vc_atypical-mild.jsonl
+    - cond_tag: vcsyntrain_vc_atypical-moderate
+      condition: vc_atypical
+      severity: moderate
+      manifests:
+      - $DATA_DIR/rl_oracle/r5_voicecmd_sft_v1/plan_manifest_vcsyntrain_vc_atypical-moderate.jsonl
+    - cond_tag: vcsyntrain_vc_atypical-severe
+      condition: vc_atypical
+      severity: severe
+      manifests:
+      - $DATA_DIR/rl_oracle/r5_voicecmd_sft_v1/plan_manifest_vcsyntrain_vc_atypical-severe.jsonl
+    - cond_tag: sapcmdtr_clear
+      condition: original
+      severity: null
+      real_level: clear
+      manifests:
+      - $DATA_DIR/voicecmd/manifests/sapcmd_train_v2.jsonl
+    - cond_tag: sapcmdtr_mild
+      condition: original
+      severity: null
+      real_level: mild
+      manifests:
+      - $DATA_DIR/voicecmd/manifests/sapcmd_train_v2.jsonl
+    - cond_tag: sapcmdtr_moderate
+      condition: original
+      severity: null
+      real_level: moderate
+      manifests:
+      - $DATA_DIR/voicecmd/manifests/sapcmd_train_v2.jsonl
+    - cond_tag: sapcmdtr_severe
+      condition: original
+      severity: null
+      real_level: severe
+      manifests:
+      - $DATA_DIR/voicecmd/manifests/sapcmd_train_v2.jsonl
+    image_manifests:
+    - manifests/images/voicecmd_syn_train_v4.jsonl
+    - $DATA_DIR/voicecmd/manifests/sapcmd_train_images_v1.jsonl
+    prices:
+      A: 0.01
+      K: 0.05
+      I: 0.15
+    choose_asr:
+    - parakeet-sapc-soup
+    - parakeet-sapc12-syn
+    - parakeet-unified-en
+    - whisper-large-v3
+model: qwen2.5-omni-7b
+seed: 0
+asr_tool: parakeet-sapc-soup
+llm:
+  hf_id: Qwen/Qwen2.5-Omni-7B
+  served_name: qwen2.5-omni
+  vllm_args:
+  - --max-model-len
+  - '16384'
+  - --gpu-memory-utilization
+  - '0.88'
+  - --chat-template
+  - configs/eval/chat_templates/qwen2.5-omni-7b.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 1, "image": 2, "video": 0}'
+  - --max-num-batched-tokens
+  - '8192'
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.0
+max_seq_len: 11000
+init_adapter: voicecmd_sft_v1/sft/peft
+r5:
+  variant: shape
+  labels: r5_voicecmd_sft_v3mix
+  mu: 0.1
+  label_states:
+  - none
+  - A
+  - I
+  - K
+  - AI
+  - AK
+  - IK
+  - AIK
+  beta: 0.1
+  gamma: 0.2
+grpo:
+  steps: 40
+  prompts_per_step: 64
+  group_size: 8
+  lam: 0.0
+  lr: 2.0e-05
+  len_norm: 64
+  max_grad_norm: 1.0
+  max_seq_len: 11000
+  optim_ckpt_every: 1
+  keep_every: 10
+  concurrency: 128
+  sampling:
+    temperature: 1.0
+    top_p: 1.0
+    max_tokens: 256

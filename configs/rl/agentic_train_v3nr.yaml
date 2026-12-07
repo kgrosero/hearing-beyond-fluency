@@ -1,0 +1,42 @@
+name: agentic_train_v3nr
+model: qwen2.5-omni-7b
+seed: 0
+split: train
+asr_tool: parakeet-sapc-soup
+beds:
+  fdb:
+    actions: ''
+    max_requests: 3
+    max_tool_rounds: 6
+    conditions:
+    - cond_tag: fdbtrain_vc_typical
+      condition: vc_typical
+      severity: null
+      manifests: [manifests/conditions/fdb_train_vc_typical_catts-exp025_v2.jsonl]
+    - cond_tag: fdbtrain_vc_atypical-mild
+      condition: vc_atypical
+      severity: mild
+      manifests: [manifests/conditions/fdb_train_vc_atypical_mild_catts-exp025_v2.jsonl]
+    - cond_tag: fdbtrain_vc_atypical-moderate
+      condition: vc_atypical
+      severity: moderate
+      manifests: [manifests/conditions/fdb_train_vc_atypical_moderate_catts-exp025_v2.jsonl]
+    - cond_tag: fdbtrain_vc_atypical-severe
+      condition: vc_atypical
+      severity: severe
+      manifests: [manifests/conditions/fdb_train_vc_atypical_severe_catts-exp025_v2.jsonl]
+    image_manifests: [manifests/images/fdb_train_photo_v2.jsonl]
+    prices: {A: 0.01, C: 0.03, K: 0.05, I: 0.15}
+    voi: {mu: 0.1, oracle: agentic_train_v3}
+llm:
+  hf_id: Qwen/Qwen2.5-Omni-7B
+  served_name: qwen2.5-omni
+  vllm_args: [--max-model-len, '16384', --gpu-memory-utilization, '0.88', --chat-template, configs/eval/chat_templates/qwen2.5-omni-7b.jinja,
+    --limit-mm-per-prompt, '{"audio": 1, "image": 1, "video": 0}', --max-num-batched-tokens, '8192']
+oracle_llm: {qwen2.5: configs/agent/fdb_v3/qwen2.5-omni-7b_vc_atypical-severe_catts-exp025_v3.yaml, qwen3: configs/agent/fdb_v3/qwen3-omni-30b-a3b-instruct_vc_atypical-severe_catts-exp025_v3.yaml}
+lora: {r: 32, alpha: 64, dropout: 0.0}
+sft: {epochs: 2, batch: 16, lr: 0.0001, warmup: 10}
+max_seq_len: 7000
+oracle_seed: agentic_train
+agent_cache_seed: $DATA_DIR/rl_cache/agent_cache
+sft_base_set: agentic_train_v3

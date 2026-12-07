@@ -1,0 +1,38 @@
+name: fdb_v3_cascade-whisper-qwen3.8-27b_vc_atypical-mild_catts-exp025_v2_wf
+model: cascade-whisper-large-v3_qwen3.8-27b
+provider: cascade_whisper_qwen38
+run: cascade-whisper-qwen3.8-27b_vc_atypical-mild_catts-exp025_v2_wf
+mode: cascade
+input_manifest: manifests/conditions/fdb_v3_vc_atypical_mild_catts-exp025_v2.jsonl
+condition: vc_atypical
+turns: 1
+asr: openai/whisper-large-v3
+llm:
+  hf_id: Qwen/Qwen3.8-27B-FP8
+  served_name: qwen3.8-27b
+  vllm_args:
+  - --max-model-len
+  - '32768'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --max-num-seqs
+  - '32'
+  - --enable-auto-tool-choice
+  - --tool-call-parser
+  - qwen3_coder
+  - --reasoning-parser
+  - qwen3
+  - --limit-mm-per-prompt
+  - '{"image": 0, "video": 0}'
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 1024
+  chat_template_kwargs:
+    enable_thinking: false
+max_tool_rounds: 6
+concurrency: 8
+seed: 0
+severity: mild
+vc_model: catts-exp025
+segmenter: whole_file

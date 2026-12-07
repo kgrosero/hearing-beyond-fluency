@@ -1,0 +1,232 @@
+seed: 0
+boot: 20000
+prices:
+  A: 0.01
+  K: 0.05
+  I: 0.15
+beds:
+  fdb:
+    title: FDB-v3 test (photo-v2, audio v4)
+    kind: agentic
+    tiers:
+    - typical
+    - mild
+    - moderate
+    - severe
+    lit:
+    - label: L1 SAPC cascade (Parakeet-SAPC 1-best -> Qwen3.8-27B)
+      prefix: lit-sapc-fdb
+      states:
+      - none
+      - I
+      - AI
+    - label: L2 correction, released SAP-Hypo5 corrector (Llama-3.1-8B LoRA) -> Qwen3.8-27B
+      prefix: lit-h2t-fdb
+      states:
+      - none
+      - I
+      - AI
+    - label: L2 correction, zero-shot Judge-Editor (Qwen3.8-27B) -> Qwen3.8-27B
+      prefix: lit-je-fdb
+      states:
+      - none
+      - I
+      - AI
+    - label: L1 SAPC cascade, LLM = our base Qwen2.5-Omni-7B (addition A)
+      prefix: lit-sapc7b-fdb
+      states:
+      - none
+      - I
+      - AI
+    - label: L2 Judge-Editor transcript, LLM = our base Qwen2.5-Omni-7B (addition
+        A)
+      prefix: lit-je7b-fdb
+      states:
+      - none
+      - I
+      - AI
+    - label: B3 Whisper cascade (Whisper-large-v3 -> Qwen3.8-27B)
+      prefix: agentic-casc
+      states:
+      - none
+      - I
+      - AI
+    ours:
+      label: GRPO (reported FDB policy)
+      learned: r5test-fdbsft_s60
+      fixed_prefix: r5test-fdbsft_s60
+      fixed_states: &id001
+      - none
+      - A
+      - I
+      - AI
+    comparators:
+    - label: B2 SFT without requests (sft_v3nr)
+      tag: agentic-sft_v3nr
+    base:
+      label: base Qwen2.5-Omni-7B (first-turn harness)
+      prefix: agentic-baseft
+      states:
+      - none
+      - A
+      - I
+      - AI
+    extras:
+    - label: A tool = corrected transcript, released SAP-Hypo5 corrector
+      tag: lit-polAh2t-fdb-fdbsft_s60
+  ego4d:
+    title: Ego4D test v4
+    kind: agentic
+    tiers:
+    - typical
+    - mild
+    - moderate
+    - severe
+    lit:
+    - label: L1 SAPC cascade (Parakeet-SAPC 1-best -> Qwen3.8-27B)
+      prefix: lit-sapc-ego4d
+      states:
+      - none
+      - I
+    - label: L2 correction, released SAP-Hypo5 corrector (Llama-3.1-8B LoRA) -> Qwen3.8-27B
+      prefix: lit-h2t-ego4d
+      states:
+      - none
+      - I
+    - label: L2 correction, zero-shot Judge-Editor (Qwen3.8-27B) -> Qwen3.8-27B
+      prefix: lit-je-ego4d
+      states:
+      - none
+      - I
+    - label: L1 SAPC cascade, LLM = our base Qwen2.5-Omni-7B (addition A)
+      prefix: lit-sapc7b-ego4d
+      states:
+      - none
+      - I
+    - label: L2 Judge-Editor transcript, LLM = our base Qwen2.5-Omni-7B (addition
+        A)
+      prefix: lit-je7b-ego4d
+      states:
+      - none
+      - I
+    ours:
+      label: GRPO (reported Ego4D policy, step 20)
+      learned: agentic-grpo_r5ego4
+      fixed_prefix: agentic-grpo_r5ego4
+      fixed_states: *id001
+    comparators: []
+    extras:
+    - label: A tool = corrected transcript, released SAP-Hypo5 corrector
+      tag: lit-polAh2t-ego4d-grpo_r5ego4
+    base:
+      label: base Qwen2.5-Omni-7B (first-turn harness)
+      prefix: agentic-baseft
+      states:
+      - none
+      - A
+      - I
+      - AI
+  vsyn:
+    title: VoiceCmd synthetic test (220 x 4)
+    kind: voicecmd
+    tiers:
+    - typical
+    - mild
+    - moderate
+    - severe
+    lit:
+    - label: L1 SAPC cascade (Parakeet-SAPC 1-best -> Qwen3.8-27B)
+      prefix: lit-sapc-vsyn
+      states:
+      - none
+      - I
+    - label: L2 correction, released SAP-Hypo5 corrector (Llama-3.1-8B LoRA) -> Qwen3.8-27B
+      prefix: lit-h2t-vsyn
+      states:
+      - none
+      - I
+    - label: L2 correction, zero-shot Judge-Editor (Qwen3.8-27B) -> Qwen3.8-27B
+      prefix: lit-je-vsyn
+      states:
+      - none
+      - I
+    - label: L1 SAPC cascade, LLM = our base Qwen2.5-Omni-7B (addition A)
+      prefix: lit-sapc7b-vsyn
+      states:
+      - none
+      - I
+    - label: L2 Judge-Editor transcript, LLM = our base Qwen2.5-Omni-7B (addition
+        A)
+      prefix: lit-je7b-vsyn
+      states:
+      - none
+      - I
+    ours:
+      label: VoiceCmd GRPO v3 step 20
+      learned: vcmd-test-v3g20
+      fixed_prefix: vcmd-test-v3g20
+      fixed_states: *id001
+    comparators: []
+    base:
+      label: base Qwen2.5-Omni-7B (first-turn harness, two screenshots)
+      prefix: vcmd-test-base
+      states:
+      - none
+      - A
+      - I
+      - AI
+    extras:
+    - label: A tool = corrected transcript, released SAP-Hypo5 corrector
+      tag: lit-polAh2t-vsyn-v3g20
+  vsap:
+    title: VoiceCmd SAP-Cmd real test (208 x 4)
+    kind: voicecmd
+    tiers:
+    - clear
+    - mild
+    - moderate
+    - severe
+    lit:
+    - label: L1 SAPC cascade (Parakeet-SAPC 1-best -> Qwen3.8-27B)
+      prefix: lit-sapc-vsap
+      states:
+      - none
+      - I
+    - label: L2 correction, released SAP-Hypo5 corrector (Llama-3.1-8B LoRA) -> Qwen3.8-27B
+      prefix: lit-h2t-vsap
+      states:
+      - none
+      - I
+    - label: L2 correction, zero-shot Judge-Editor (Qwen3.8-27B) -> Qwen3.8-27B
+      prefix: lit-je-vsap
+      states:
+      - none
+      - I
+    - label: L1 SAPC cascade, LLM = our base Qwen2.5-Omni-7B (addition A)
+      prefix: lit-sapc7b-vsap
+      states:
+      - none
+      - I
+    - label: L2 Judge-Editor transcript, LLM = our base Qwen2.5-Omni-7B (addition
+        A)
+      prefix: lit-je7b-vsap
+      states:
+      - none
+      - I
+    ours:
+      label: VoiceCmd GRPO v3 step 20
+      learned: vcmd-sap-v3g20
+      fixed_prefix: vcmd-sap-v3g20
+      fixed_states: *id001
+    comparators: []
+    base:
+      label: base Qwen2.5-Omni-7B (first-turn harness)
+      prefix: vcmd-sap-base
+      states:
+      - none
+      - A
+      - I
+      - AI
+    extras:
+    - label: A tool = corrected transcript, released SAP-Hypo5 corrector
+      tag: lit-polAh2t-vsap-v3g20

@@ -1,0 +1,21 @@
+name: fdb_train
+source: fdb_train
+output: manifests/source/fdb_train_v1.jsonl
+benchmark_json: Full-Duplex-Bench/v3/benchmark_data_v2.json
+seed: 20261029
+n_plans: 1700
+target: 1500
+attempts: 3
+n_style_examples: 3
+similarity_drop: 0.8
+llm:
+  hf_id: Qwen/Qwen3.8-27B-FP8
+  served_name: qwen3.8-27b
+  vllm_args: ["--max-model-len", "8192", "--gpu-memory-utilization", "0.90", "--max-num-seqs", "48",
+              "--reasoning-parser", "qwen3", "--limit-mm-per-prompt", '{"image": 0, "video": 0}']
+generation:
+  temperature: 0.9
+  top_p: 0.95
+  max_tokens: 700
+  chat_template_kwargs: {enable_thinking: false}
+concurrency: 48

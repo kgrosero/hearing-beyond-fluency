@@ -1,0 +1,7 @@
+name: judge_gpt-oss-120b
+hf_id: openai/gpt-oss-120b
+vllm_args: ["--tensor-parallel-size", "2", "--max-model-len", "16384", "--gpu-memory-utilization", "0.90",
+            "--max-num-seqs", "256"]
+min_max_tokens: 4096
+reasoning_effort: null
+seed: 0

@@ -1,0 +1,245 @@
+- {id: ms_word, label: Word, desk: Microsoft Word, aka: [MS Word, Word document], cat: productivity, plat: iawm, near: [windows_wordpad, macos_pages, google_docs], src: [di:microsoft-word, "cs:Microsoft Office Word 2019 icon"]}
+- {id: ms_excel, label: Excel, desk: Microsoft Excel, aka: [MS Excel], cat: productivity, plat: iawm, near: [macos_numbers, google_sheets], src: [di:microsoft-excel]}
+- {id: ms_powerpoint, label: PowerPoint, desk: Microsoft PowerPoint, aka: [MS PowerPoint, Power Point], cat: productivity, plat: iawm, near: [macos_keynote, google_slides], src: [di:microsoft-powerpoint]}
+- {id: ms_outlook, label: Outlook, desk: Microsoft Outlook, aka: [Outlook Calendar, Outlook Mail, Hotmail], cat: productivity, plat: iawm, near: [ios_mail, gmail], src: [di:microsoft-outlook]}
+- {id: ms_teams, label: Teams, desk: Microsoft Teams, aka: [MS Teams], cat: productivity, plat: iawm, near: [zoom, skype, webex], src: [di:microsoft-teams]}
+- {id: ms_onenote, label: OneNote, desk: Microsoft OneNote, cat: productivity, plat: iawm, near: [ios_notes, evernote], src: [di:microsoft-onenote]}
+- {id: onedrive, label: OneDrive, desk: Microsoft OneDrive, cat: productivity, plat: iawm, near: [google_drive, dropbox], src: [di:microsoft-onedrive]}
+- {id: edge, label: Edge, desk: Microsoft Edge, aka: [Microsoft Edge browser], cat: browser, plat: iawm, near: [chrome, firefox], src: [di:microsoft-edge]}
+- {id: windows_store, label: Microsoft Store, cat: system, plat: w, src: ["cf:File:Microsoft Store Fluent Design icon.png", "cf:File:Microsoft Store.svg"]}
+- {id: windows_explorer, label: File Explorer, aka: [Explorer, Windows Explorer, My Computer, This PC], cat: system, plat: w, near: [ios_files], src: [di:windows-explorer]}
+- {id: windows_notepad, label: Notepad, aka: [Windows Notepad], cat: productivity, plat: w, near: [windows_wordpad, ms_word], src: ["cf:File:Notepad Win11.svg"]}
+- {id: windows_wordpad, label: WordPad, cat: productivity, plat: w, near: [ms_word, windows_notepad], src: ["dr:description:#2b579a:#fff:square"]}
+- {id: windows_paint, label: Paint, desk: Microsoft Paint, aka: [MS Paint], cat: creative, plat: w, near: [windows_photos], src: ["dr:palette:#ffffff:#0078d4:square"]}
+- {id: windows_calculator, label: Calculator, desk: Calculator, aka: [Windows Calculator], cat: utilities, plat: w, src: ["cf:File:Windows 11 Windows Calculator (draft).svg", "cf:File:Windows 10 Mobile Windows Calculator.svg"]}
+- {id: windows_settings, label: Settings, aka: [Windows Settings, PC settings], cat: system, plat: w, src: ["cf:File:Windows Settings icon.svg", "cf:File:Windows Settings app icon.png"]}
+- {id: windows_photos, label: Photos, desk: Microsoft Photos, aka: [Windows Photos], cat: photo, plat: w, near: [windows_camera, windows_paint], src: ["cs:Microsoft Photos app icon 2021", "cs:Microsoft Photos logo", "cf:File:Microsoft Fluent UI – ic fluent image multiple 24 color.svg", "dr:photo_library:#0078d4:#fff:square"]}
+- {id: windows_camera, label: Camera, desk: Windows Camera, cat: photo, plat: w, near: [windows_photos], src: ["cf:File:Microsoft Fluent UI – ic fluent camera 24 color.svg"]}
+- {id: windows_terminal, label: Terminal, desk: Windows Terminal, aka: [Command Prompt, PowerShell, cmd], cat: developer, plat: w, src: ["dr:terminal:#2b2b2b:#fff:square"]}
+- {id: windows_snipping, label: Snipping Tool, aka: [Snip and Sketch], cat: utilities, plat: w, src: ["dr:content_cut:#0067c0:#fff:square"]}
+- {id: windows_clock, label: Clock, desk: Windows Clock, aka: [Alarms & Clock, Alarms and Clock], cat: utilities, plat: w, src: ["cf:File:Windows Clock App Icon.svg", "cf:File:Alarms & Clock icon.svg"]}
+- {id: skype, label: Skype, cat: social, plat: iawm, near: [ms_teams, zoom, ios_facetime], src: [di:skype]}
+- {id: xbox, label: Xbox, cat: games, plat: iaw, src: [di:xbox, "cs:Xbox app icon"]}
+- {id: ms_todo, label: To Do, desk: Microsoft To Do, aka: [Microsoft To-Do], cat: productivity, plat: iawm, near: [ios_reminders, todoist], src: [di:microsoft-to-do, "cs:Microsoft To Do icon"]}
+- {id: chrome, label: Chrome, desk: Google Chrome, aka: [Google Chrome browser], cat: browser, plat: iawm, near: [edge, firefox, ios_safari], src: [di:google-chrome, di:chrome]}
+- {id: gmail, label: Gmail, aka: [Google Mail], cat: productivity, plat: iawm, near: [ios_mail, ms_outlook], src: [di:gmail]}
+- {id: google_maps, label: Maps, desk: Google Maps, aka: [Google Maps], cat: travel, plat: ia, near: [ios_maps, waze, ios_weather], src: [di:google-maps]}
+- {id: google_drive, label: Drive, desk: Google Drive, aka: [Google Drive], cat: productivity, plat: iawm, near: [onedrive, dropbox, ios_files], src: [di:google-drive]}
+- {id: google_calendar, label: Calendar, desk: Google Calendar, aka: [Google Calendar], cat: productivity, plat: ia, near: [ios_calendar, ios_clock], src: [di:google-calendar]}
+- {id: google_docs, label: Docs, desk: Google Docs, aka: [Google Docs], cat: productivity, plat: ia, near: [ms_word, google_sheets], src: [di:google-docs]}
+- {id: google_sheets, label: Sheets, desk: Google Sheets, aka: [Google Sheets], cat: productivity, plat: ia, near: [ms_excel, google_docs], src: [di:google-sheets]}
+- {id: google_slides, label: Slides, desk: Google Slides, aka: [Google Slides], cat: productivity, plat: ia, near: [ms_powerpoint], src: [di:google-slides]}
+- {id: google_photos, label: Photos, desk: Google Photos, aka: [Google Photos, Gallery], cat: photo, plat: ia, near: [android_camera, ios_photos], src: [di:google-photos]}
+- {id: google_meet, label: Meet, desk: Google Meet, aka: [Google Meet], cat: social, plat: ia, near: [zoom, ms_teams], src: [di:google-meet]}
+- {id: google_keep, label: Keep Notes, desk: Google Keep, aka: [Google Keep, Keep], cat: productivity, plat: ia, near: [ios_notes, ms_onenote], src: [di:google-keep]}
+- {id: google_translate, label: Translate, desk: Google Translate, aka: [Google Translate], cat: utilities, plat: ia, near: [ios_translate], src: [di:google-translate]}
+- {id: google_play, label: Play Store, desk: Google Play Store, aka: [Google Play, Play Store], cat: system, plat: a, near: [ios_appstore], src: ["cf:File:Google Play 2022 icon.svg", si:googleplay]}
+- {id: google_messages, label: Messages, desk: Google Messages, aka: [Android Messages, Text messages, SMS], cat: social, plat: a, near: [whatsapp, messenger], src: [di:google-messages]}
+- {id: google_phone, label: Phone, desk: Phone by Google, aka: [Dialer, Google Phone], cat: social, plat: a, near: [google_contacts], src: ["cs:Google Phone icon 2020", "cs:Phone by Google logo", "cs:Google Dialer icon"]}
+- {id: google_contacts, label: Contacts, desk: Google Contacts, aka: [Google Contacts, People], cat: social, plat: a, near: [google_phone], src: ["cf:File:Google Contacts icon.svg", "cf:File:Google Contacts logo (2026).png"]}
+- {id: android_camera, label: Camera, desk: Pixel Camera, aka: [Google Camera], cat: photo, plat: a, near: [google_photos], src: ["cf:File:Google Camera Icon (November 2014-2017).svg"]}
+- {id: android_clock, label: Clock, desk: Google Clock, aka: [Alarm, Alarms], cat: utilities, plat: a, near: [google_calendar], src: ["cs:Google Clock icon 2020", "cs:Clock (Android) icon", "cs:Google Clock logo", "dr:schedule:#1a73e8:#fff"]}
+- {id: android_calculator, label: Calculator, desk: Google Calculator, cat: utilities, plat: a, src: ["cs:Google Calculator logo", "cs:Calculator Android icon 2020", "dr:calculate:#5f6368:#fff"]}
+- {id: google_files, label: Files, desk: Files by Google, aka: [Files by Google, My Files], cat: utilities, plat: a, near: [google_drive], src: ["cf:File:Google Files icon.svg"]}
+- {id: android_settings, label: Settings, aka: [Android Settings], cat: system, plat: a, src: ["cs:Android settings icon gear", di:settings]}
+- {id: google_home, label: Home, desk: Google Home, aka: [Google Home, Chromecast, Nest], cat: home, plat: ia, near: [ios_home, alexa, smartthings], src: [di:google-home]}
+- {id: google, label: Google, desk: Google app, aka: [Google Search, Google app], cat: browser, plat: ia, near: [chrome], src: [di:google]}
+- {id: google_news, label: News, desk: Google News, aka: [Google News], cat: news, plat: ia, near: [ios_news], src: [di:google-news]}
+- {id: google_fit, label: Fit, desk: Google Fit, aka: [Google Fit], cat: health, plat: a, near: [ios_health, fitbit], src: [di:google-fit]}
+- {id: google_wallet, label: Wallet, desk: Google Wallet, aka: [Google Pay, GPay], cat: finance, plat: a, near: [ios_wallet, paypal], src: [si:googlepay]}
+- {id: gemini, label: Gemini, desk: Google Gemini, cat: utilities, plat: ia, src: [di:google-gemini, di:gemini]}
+- {id: youtube, label: YouTube, cat: video, plat: iawm, near: [youtube_music, youtube_tv, youtube_kids], src: [di:youtube]}
+- {id: youtube_music, label: YT Music, desk: YouTube Music, aka: [YouTube Music], cat: music, plat: ia, near: [youtube, ios_music, spotify], src: [di:youtube-music]}
+- {id: youtube_tv, label: YouTube TV, cat: video, plat: ia, near: [youtube], src: [di:youtube-tv]}
+- {id: youtube_kids, label: YouTube Kids, cat: video, plat: ia, near: [youtube], src: [di:youtube-kids]}
+- {id: ios_phone, label: Phone, aka: [Phone app, Dialer], cat: social, plat: i, near: [ios_facetime, ios_messages, ios_contacts], src: ["cf:File:Phone iOS.svg"]}
+- {id: ios_messages, label: Messages, aka: [iMessage, Text messages, Texts, SMS], cat: social, plat: im, near: [ios_facetime, ios_phone, whatsapp], src: ["cf:File:Messages (iOS).png", "cf:File:Messages (iOS).svg", "cf:File:IMessage logo.svg", si:imessage]}
+- {id: ios_facetime, label: FaceTime, aka: [Face Time], cat: social, plat: im, near: [ios_phone, ios_messages, ios_camera], src: ["cf:File:FaceTime iOS.svg"]}
+- {id: ios_mail, label: Mail, aka: [Apple Mail, Email, E-mail], cat: productivity, plat: im, near: [gmail, ms_outlook, ios_messages], src: ["cf:File:Mail (iOS).svg"]}
+- {id: ios_safari, label: Safari, aka: [Safari browser, Internet], cat: browser, plat: im, near: [chrome, compass], src: [di:safari-ios, di:safari]}
+- {id: ios_camera, label: Camera, aka: [Camera app], cat: photo, plat: i, near: [ios_photos, ios_facetime], src: ["cf:File:Fotocamera (iOS).png", "cf:File:Camera (iOS).png"]}
+- {id: ios_photos, label: Photos, aka: [Photo gallery, Pictures, Gallery], cat: photo, plat: im, near: [ios_camera, google_photos], src: ["cf:File:Foto (iOS).png", "cf:File:Photos (iOS).png"]}
+- {id: ios_calendar, label: Calendar, aka: [Apple Calendar, iCal], cat: productivity, plat: im, near: [ios_clock, ios_reminders, google_calendar], src: ["cf:File:Apple Calendar (iOS).svg"]}
+- {id: ios_clock, label: Clock, aka: [Alarm, Alarms, Timer, Stopwatch], cat: utilities, plat: im, near: [ios_calendar, ios_reminders], src: ["cf:File:Clock (iOS).png", "cf:File:Clock (iOS).svg", "cs:Apple Clock app icon iOS"]}
+- {id: ios_weather, label: Weather, aka: [Weather app], cat: utilities, plat: im, near: [ios_maps, google_maps, accuweather], src: ["cf:File:Weather (iOS).png"]}
+- {id: ios_notes, label: Notes, aka: [Apple Notes, Note], cat: productivity, plat: im, near: [ios_reminders, google_keep, ms_onenote], src: ["cf:File:Apple Notes icon.svg", "cf:File:Notes (iOS 26) app icon.png"]}
+- {id: ios_reminders, label: Reminders, aka: [Apple Reminders, To-do list], cat: productivity, plat: im, near: [ios_notes, ios_calendar], src: ["cf:File:Reminders (iOS).png", "cf:File:Reminders (macOS).png", "cf:File:Reminders (iOS 26) app icon.png"]}
+- {id: ios_calculator, label: Calculator, aka: [Calc], cat: utilities, plat: im, near: [ios_clock, macos_numbers], src: ["cf:File:Calculator (iOS).png", "cf:File:Calculator (iOS 26) app icon.png"]}
+- {id: ios_settings, label: Settings, aka: [Phone settings, System settings, Preferences], cat: system, plat: i, src: ["cf:File:Settings (iOS).png"]}
+- {id: ios_appstore, label: App Store, aka: [Apple App Store], cat: system, plat: im, near: [google_play, apple_arcade], src: [di:app-store, "si:appstore"]}
+- {id: ios_maps, label: Maps, desk: Apple Maps, aka: [Apple Maps], cat: travel, plat: im, near: [google_maps, ios_weather, ios_findmy], src: [di:apple-maps]}
+- {id: ios_music, label: Music, desk: Apple Music, aka: [Apple Music, iTunes], cat: music, plat: imw, near: [spotify, ios_podcasts, youtube_music], src: [di:apple-music]}
+- {id: ios_podcasts, label: Podcasts, desk: Apple Podcasts, aka: [Apple Podcasts, Podcast], cat: music, plat: im, near: [ios_music, spotify, audible], src: [di:apple-podcasts]}
+- {id: ios_tv, label: TV, desk: Apple TV, aka: [Apple TV, Apple TV+, Apple TV Plus], cat: video, plat: imw, near: [netflix, hulu], src: [di:apple-tv-plus, si:appletv]}
+- {id: ios_books, label: Books, desk: Apple Books, aka: [Apple Books, iBooks, Audiobook, Audiobooks], cat: books, plat: im, near: [kindle, audible], src: ["cf:File:Books (iOS).png", "cf:File:Apple Books iOS 26 icon.png"]}
+- {id: ios_files, label: Files, aka: [Files app, iCloud Drive], cat: utilities, plat: i, near: [google_drive, ios_notes], src: ["cf:File:Files App icon iOS.png"]}
+- {id: ios_health, label: Health, desk: Apple Health, aka: [Apple Health, Health app], cat: health, plat: i, near: [fitness, google_fit], src: ["cf:File:Health icon iOS 12.png", "cf:File:Icon - Apple Health.png"]}
+- {id: ios_wallet, label: Wallet, desk: Apple Wallet, aka: [Apple Wallet, Apple Pay], cat: finance, plat: i, near: [google_wallet], src: ["cf:File:Wallet (iOS).png", "cf:File:Wallet App icon iOS 12.png", "cf:File:Apple Wallet Icon.svg"]}
+- {id: ios_contacts, label: Contacts, aka: [Address book, People], cat: social, plat: im, near: [ios_phone, ios_facetime], src: ["cf:File:Contacts (iOS).png", "cf:File:Contacts iOS.svg"]}
+- {id: ios_findmy, label: Find My, aka: [Find My iPhone], cat: utilities, plat: im, near: [ios_maps], src: ["cf:File:Find My icon (2019–2024).svg"]}
+- {id: ios_home, label: Home, desk: Apple Home, aka: [Apple Home, HomeKit], cat: home, plat: im, near: [google_home, alexa], src: ["cf:File:Home (iOS).png", "cf:File:Apple Home icon.svg", "cf:File:Apple HomeKit logo.svg", "dr:home:#ff9500:#fff:square"]}
+- {id: ios_voicememos, label: Voice Memos, aka: [Voice Recorder, Recorder], cat: utilities, plat: im, src: ["cf:File:Voice Memos (iOS).png", "cs:Voice Memos icon", "dr:graphic_eq:#1c1c1e:#ff3b30:square"]}
+- {id: ios_translate, label: Translate, desk: Apple Translate, aka: [Apple Translate], cat: utilities, plat: i, near: [google_translate], src: ["cf:File:Translate (iOS).png", "cf:File:Translate (iOS 26) app icon.png", "dr:translate:#0a84ff:#fff:square"]}
+- {id: ios_shortcuts, label: Shortcuts, cat: utilities, plat: im, src: ["cf:File:Shortcuts (iOS).png", "cf:File:Shortcuts (iOS 26) app icon.png", "dr:layers:#5856d6:#fff:square"]}
+- {id: fitness, label: Fitness, desk: Apple Fitness, aka: [Apple Fitness, Activity], cat: health, plat: i, near: [ios_health], src: ["cf:File:Fitness (iOS).png", "cf:File:Fitness logo watchos.png", "dr:radio_button_checked:#1c1c1e:#a3f53b:square"]}
+- {id: ios_news, label: News, desk: Apple News, aka: [Apple News], cat: news, plat: im, near: [google_news, ios_stocks], src: ["cf:File:Apple News icon (iOS).png"]}
+- {id: ios_stocks, label: Stocks, cat: finance, plat: im, near: [ios_news], src: ["cf:File:Stocks (iOS).png", "cs:Apple Stocks icon", "dr:show_chart:#1c1c1e:#34c759:square"]}
+- {id: compass, label: Compass, cat: utilities, plat: i, near: [ios_safari, ios_maps], src: ["cf:File:Compass (iOS).png", "dr:explore:#1c1c1e:#fff:square"]}
+- {id: ios_measure, label: Measure, cat: utilities, plat: i, src: ["cf:File:Measure (iOS).png", "cs:Apple Measure icon", "dr:straighten:#1c1c1e:#ffcc00:square"]}
+- {id: ios_magnifier, label: Magnifier, cat: utilities, plat: i, src: ["cf:File:Magnifier (iOS).png", "cs:Apple Magnifier icon", "dr:search:#1c1c1e:#fff:square"]}
+- {id: macos_finder, label: Finder, aka: [Mac Finder], cat: system, plat: m, near: [ios_files], src: ["cf:File:Finder Icon macOS Big Sur.png"]}
+- {id: macos_settings, label: System Settings, aka: [System Preferences, Mac settings], cat: system, plat: m, src: ["cs:System Preferences icon Big Sur", "cs:System Settings icon macOS Ventura", "cs:System Preferences macOS", "dr:settings:#8e8e93:#fff:square"]}
+- {id: macos_preview, label: Preview, aka: [Mac Preview], cat: productivity, plat: m, near: [ios_photos, acrobat], src: ["dr:image:#4a90e2:#fff:square"]}
+- {id: macos_textedit, label: TextEdit, aka: [Text Edit], cat: productivity, plat: m, near: [macos_pages, ios_notes], src: ["cf:File:TextEdit Mac.png", "cf:File:TextEdit Icon (macOS 27).png", "dr:edit_note:#f2f2f2:#555:square"]}
+- {id: macos_pages, label: Pages, aka: [Apple Pages], cat: productivity, plat: im, near: [ms_word, macos_numbers, macos_keynote], src: ["cf:File:Pages 15.1 application icon.png", "cs:Pages application icon", "dr:edit_document:#ff9500:#fff:square"]}
+- {id: macos_numbers, label: Numbers, aka: [Apple Numbers], cat: productivity, plat: im, near: [ms_excel, macos_pages], src: ["cf:File:Numbers 15.1 application icon.png", "dr:bar_chart:#34c759:#fff:square"]}
+- {id: macos_keynote, label: Keynote, aka: [Apple Keynote], cat: productivity, plat: im, near: [ms_powerpoint, macos_pages], src: ["cf:File:Keynote 15.1 application icon.png", "dr:slideshow:#0a84ff:#fff:square"]}
+- {id: macos_terminal, label: Terminal, aka: [Mac Terminal], cat: developer, plat: m, src: ["cf:File:Terminalicon2.png", di:terminal, "dr:terminal:#1d1d1f:#fff:square"]}
+- {id: macos_quicktime, label: QuickTime Player, aka: [QuickTime], cat: video, plat: m, near: [vlc, ios_tv], src: ["cs:QuickTime Player icon", "cs:QuickTime icon macOS", "dr:play_circle:#1d1d1f:#4ab3ff:square"]}
+- {id: launchpad, label: Launchpad, cat: system, plat: m, src: ["dr:apps:#9b9b9b:#fff:square"]}
+- {id: icloud, label: iCloud, cat: productivity, plat: imw, near: [onedrive], src: [di:icloud]}
+- {id: apple_arcade, label: Arcade, desk: Apple Arcade, cat: games, plat: i, near: [ios_appstore], src: [si:applearcade]}
+- {id: netflix, label: Netflix, cat: video, plat: iawm, near: [hulu, max, prime_video], src: [di:netflix]}
+- {id: hulu, label: Hulu, cat: video, plat: iaw, near: [netflix, disney_plus], src: [di:hulu]}
+- {id: disney_plus, label: Disney+, aka: [Disney Plus, Disney], cat: video, plat: iaw, near: [hulu, paramount_plus], src: [di:disney-plus]}
+- {id: prime_video, label: Prime Video, aka: [Amazon Prime Video, Amazon Prime, Prime], cat: video, plat: iawm, near: [amazon, netflix], src: [di:prime-video]}
+- {id: paramount_plus, label: Paramount+, aka: [Paramount Plus, Paramount], cat: video, plat: iaw, near: [peacock, disney_plus], src: [di:paramount-plus, si:paramountplus]}
+- {id: peacock, label: Peacock, cat: video, plat: iaw, near: [paramount_plus, hulu], src: [di:peacock]}
+- {id: max, label: Max, desk: HBO Max, aka: [HBO Max, HBO, HBO Now, HBO Go], cat: video, plat: iaw, near: [netflix, hulu], src: [si:max, di:hbo, si:hbomax]}
+- {id: twitch, label: Twitch, cat: video, plat: iawm, near: [youtube], src: [di:twitch, si:twitch]}
+- {id: tubi, label: Tubi, cat: video, plat: ia, near: [pluto_tv], src: [di:tubi, si:tubi]}
+- {id: pluto_tv, label: Pluto TV, cat: video, plat: ia, near: [tubi], src: [di:pluto-tv, "cs:Pluto TV logo 2020"]}
+- {id: crunchyroll, label: Crunchyroll, cat: video, plat: ia, src: [di:crunchyroll, si:crunchyroll]}
+- {id: plex, label: Plex, cat: video, plat: iawm, near: [vlc], src: [di:plex]}
+- {id: vlc, label: VLC, desk: VLC media player, aka: [VLC Player, VLC media player], cat: video, plat: iawm, near: [macos_quicktime, windows_photos], src: ["cs:VLC Icon", si:vlcmediaplayer]}
+- {id: vimeo, label: Vimeo, cat: video, plat: ia, src: [di:vimeo, si:vimeo]}
+- {id: spotify, label: Spotify, cat: music, plat: iawm, near: [ios_music, pandora, soundcloud], src: [di:spotify]}
+- {id: pandora, label: Pandora, aka: [Pandora Radio], cat: music, plat: iaw, near: [spotify, iheartradio], src: [si:pandora]}
+- {id: siriusxm, label: SiriusXM, aka: [Sirius XM, Sirius], cat: music, plat: iaw, near: [iheartradio, pandora], src: ["dr:radio:#0000eb:#fff:square"]}
+- {id: amazon_music, label: Amazon Music, cat: music, plat: iawm, near: [ios_music, amazon], src: [di:amazon-music, "cs:Amazon Music logo 2023"]}
+- {id: audible, label: Audible, aka: [Audible audiobooks], cat: books, plat: iaw, near: [ios_books, kindle, ios_podcasts], src: [di:audible, si:audible]}
+- {id: soundcloud, label: SoundCloud, cat: music, plat: iaw, near: [spotify], src: [di:soundcloud, si:soundcloud]}
+- {id: iheartradio, label: iHeartRadio, aka: [iHeart, iHeart Radio], cat: music, plat: ia, near: [pandora, siriusxm], src: [di:iheartradio, si:iheartradio]}
+- {id: tidal, label: TIDAL, aka: [Tidal], cat: music, plat: iaw, near: [spotify], src: [di:tidal, si:tidal]}
+- {id: shazam, label: Shazam, cat: music, plat: ia, near: [ios_music], src: [di:shazam, si:shazam]}
+- {id: pocket_casts, label: Pocket Casts, cat: music, plat: ia, near: [ios_podcasts], src: [di:pocket-casts, si:pocketcasts]}
+- {id: npr, label: NPR, aka: [NPR One], cat: news, plat: ia, near: [ios_podcasts], src: ["cf:File:National Public Radio logo.svg", "cs:NPR logo 2023"]}
+- {id: whatsapp, label: WhatsApp, aka: [Whats App, What's App], cat: social, plat: iawm, near: [ios_messages, messenger, telegram, signal], src: [di:whatsapp]}
+- {id: facebook, label: Facebook, cat: social, plat: iaw, near: [messenger, instagram], src: [di:facebook]}
+- {id: messenger, label: Messenger, desk: Facebook Messenger, aka: [Facebook Messenger, FB Messenger], cat: social, plat: iawm, near: [ios_messages, facebook, whatsapp], src: [di:facebook-messenger]}
+- {id: instagram, label: Instagram, cat: social, plat: ia, near: [facebook, tiktok, ios_photos], src: [di:instagram]}
+- {id: tiktok, label: TikTok, aka: [Tik Tok], cat: social, plat: ia, near: [instagram, youtube], src: [di:tiktok]}
+- {id: snapchat, label: Snapchat, cat: social, plat: ia, near: [instagram, ios_camera], src: [di:snapchat]}
+- {id: x_twitter, label: X, desk: X (Twitter), aka: [Twitter], cat: social, plat: iaw, near: [threads], src: [di:x, si:x]}
+- {id: threads, label: Threads, cat: social, plat: ia, near: [x_twitter, instagram], src: [di:threads, si:threads]}
+- {id: reddit, label: Reddit, cat: social, plat: ia, src: [di:reddit]}
+- {id: pinterest, label: Pinterest, cat: social, plat: ia, src: [di:pinterest]}
+- {id: linkedin, label: LinkedIn, cat: social, plat: iaw, src: [di:linkedin]}
+- {id: telegram, label: Telegram, cat: social, plat: iawm, near: [whatsapp, signal], src: [di:telegram]}
+- {id: signal, label: Signal, cat: social, plat: iawm, near: [whatsapp, telegram], src: [di:signal]}
+- {id: discord, label: Discord, cat: social, plat: iawm, near: [slack], src: [di:discord]}
+- {id: nextdoor, label: Nextdoor, cat: social, plat: ia, src: [di:nextdoor, si:nextdoor]}
+- {id: zoom, label: Zoom, desk: Zoom Workplace, aka: [Zoom Meetings, Zoom meeting], cat: productivity, plat: iawm, near: [ms_teams, google_meet, webex], src: [di:zoom]}
+- {id: slack, label: Slack, cat: productivity, plat: iawm, near: [ms_teams, discord], src: [di:slack]}
+- {id: webex, label: Webex, aka: [Cisco Webex], cat: productivity, plat: iawm, near: [zoom, ms_teams], src: [di:webex, si:webex]}
+- {id: notion, label: Notion, cat: productivity, plat: iawm, near: [evernote], src: [di:notion]}
+- {id: evernote, label: Evernote, cat: productivity, plat: iawm, near: [notion, ms_onenote], src: [di:evernote]}
+- {id: todoist, label: Todoist, cat: productivity, plat: iawm, near: [ios_reminders, ms_todo], src: [di:todoist]}
+- {id: trello, label: Trello, cat: productivity, plat: iaw, src: [di:trello, si:trello]}
+- {id: asana, label: Asana, cat: productivity, plat: ia, src: [di:asana, si:asana]}
+- {id: dropbox, label: Dropbox, cat: productivity, plat: iawm, near: [google_drive, onedrive], src: [di:dropbox]}
+- {id: box, label: Box, cat: productivity, plat: iaw, src: [di:box, si:box]}
+- {id: grammarly, label: Grammarly, cat: productivity, plat: iawm, near: [ms_word], src: ["cs:Grammarly logo 2025", "cs:Grammarly logo", si:grammarly, "dr:spellcheck:#15c39a:#fff:square"]}
+- {id: acrobat, label: Adobe Acrobat, desk: Adobe Acrobat Reader, aka: [Adobe Reader, Acrobat Reader, Acrobat, PDF reader], cat: productivity, plat: iawm, near: [macos_preview, ms_word], src: ["cf:File:Adobe Acrobat Reader icon (2020).svg", "cs:Adobe Acrobat Reader icon"]}
+- {id: canva, label: Canva, cat: creative, plat: iawm, src: [di:canva, "cs:Canva icon 2021"]}
+- {id: duolingo, label: Duolingo, cat: education, plat: iaw, src: [di:duolingo]}
+- {id: firefox, label: Firefox, desk: Mozilla Firefox, aka: [Mozilla Firefox], cat: browser, plat: iawm, near: [chrome, edge], src: [di:firefox]}
+- {id: opera, label: Opera, cat: browser, plat: iawm, near: [chrome, firefox], src: [di:opera, si:opera]}
+- {id: brave, label: Brave, cat: browser, plat: iawm, near: [chrome], src: [di:brave, si:brave]}
+- {id: vscode, label: VS Code, desk: Visual Studio Code, aka: [Visual Studio Code], cat: developer, plat: wm, src: [di:visual-studio-code, di:vscode]}
+- {id: wikipedia, label: Wikipedia, cat: education, plat: ia, src: [di:wikipedia, si:wikipedia]}
+- {id: duckduckgo, label: DuckDuckGo, cat: browser, plat: iawm, src: [di:duckduckgo, si:duckduckgo]}
+- {id: amazon, label: Amazon, desk: Amazon Shopping, aka: [Amazon Shopping], cat: shopping, plat: iaw, near: [prime_video, amazon_music, ebay], src: [di:amazon]}
+- {id: walmart, label: Walmart, cat: shopping, plat: ia, near: [target, amazon], src: [di:walmart, "cs:Walmart Spark icon", "cs:Walmart logo 2025"]}
+- {id: target, label: Target, cat: shopping, plat: ia, near: [walmart], src: [si:target, di:target]}
+- {id: costco, label: Costco, cat: shopping, plat: ia, src: [di:costco]}
+- {id: ebay, label: eBay, cat: shopping, plat: ia, near: [amazon, etsy], src: [di:ebay]}
+- {id: etsy, label: Etsy, cat: shopping, plat: ia, src: [di:etsy, si:etsy]}
+- {id: instacart, label: Instacart, cat: shopping, plat: ia, near: [doordash], src: [di:instacart]}
+- {id: doordash, label: DoorDash, cat: food, plat: ia, near: [ubereats, grubhub], src: [di:doordash, si:doordash]}
+- {id: ubereats, label: Uber Eats, cat: food, plat: ia, near: [uber, doordash], src: [di:uber-eats, si:ubereats]}
+- {id: grubhub, label: Grubhub, cat: food, plat: ia, near: [doordash], src: ["cs:Grubhub logo", cs:Grubhub, "dr:restaurant:#f63440:#fff:square"]}
+- {id: starbucks, label: Starbucks, cat: food, plat: ia, src: [di:starbucks, si:starbucks]}
+- {id: mcdonalds, label: McDonald's, aka: [McDonalds], cat: food, plat: ia, src: [di:mcdonalds, si:mcdonalds]}
+- {id: yelp, label: Yelp, cat: food, plat: ia, near: [tripadvisor, google_maps], src: [di:yelp, si:yelp]}
+- {id: uber, label: Uber, cat: travel, plat: ia, near: [lyft, ubereats], src: [di:uber, si:uber]}
+- {id: lyft, label: Lyft, cat: travel, plat: ia, near: [uber], src: [di:lyft, si:lyft]}
+- {id: waze, label: Waze, cat: travel, plat: ia, near: [google_maps, ios_maps], src: [di:waze]}
+- {id: airbnb, label: Airbnb, cat: travel, plat: ia, near: [expedia], src: [di:airbnb, si:airbnb]}
+- {id: expedia, label: Expedia, cat: travel, plat: ia, near: [airbnb, tripadvisor], src: [di:expedia, si:expedia]}
+- {id: tripadvisor, label: Tripadvisor, cat: travel, plat: ia, near: [yelp, expedia], src: [di:tripadvisor, si:tripadvisor]}
+- {id: atlas_obscura, label: Atlas Obscura, cat: travel, plat: ia, src: ["dr:travel_explore:#1f1f1f:#e8c547:square"]}
+- {id: delta, label: Fly Delta, desk: Delta Air Lines, aka: [Delta, Delta Airlines, Delta Air Lines], cat: travel, plat: ia, near: [united, american_airlines], src: [si:delta, "cs:Delta logo"]}
+- {id: united, label: United, desk: United Airlines, aka: [United Airlines], cat: travel, plat: ia, near: [delta, american_airlines], src: ["dr:public:#002244:#ffffff:square"]}
+- {id: american_airlines, label: American, desk: American Airlines, aka: [American Airlines, AA], cat: travel, plat: ia, near: [delta, united], src: [si:americanairlines, "cs:American Airlines logo 2013"]}
+- {id: southwest, label: Southwest, desk: Southwest Airlines, aka: [Southwest Airlines], cat: travel, plat: ia, near: [jetblue], src: [si:southwestairlines, "cs:Southwest Airlines logo 2014"]}
+- {id: jetblue, label: JetBlue, aka: [Jet Blue], cat: travel, plat: ia, near: [southwest], src: [si:jetblue, "cs:JetBlue logo"]}
+- {id: cvs, label: CVS, desk: CVS Pharmacy, aka: [CVS Pharmacy, CVS Health], cat: health, plat: ia, near: [walgreens], src: ["cf:File:CVS Pharmacy Alt Logo.svg", "cf:File:CVS Logo 2016.svg", "cs:CVS Pharmacy logo"]}
+- {id: walgreens, label: Walgreens, aka: [Walgreen's], cat: health, plat: ia, near: [cvs], src: ["cf:File:Walgreens 2020 initial W logo.svg", "cs:Walgreens logo"]}
+- {id: mychart, label: MyChart, aka: [My Chart, Epic MyChart], cat: health, plat: ia, near: [ios_health], src: ["cs:MyChart logo", "cs:Epic MyChart", "dr:monitor_heart:#c41230:#fff:square"]}
+- {id: medisafe, label: Medisafe, aka: [Medisafe pill reminder, Medication reminder], cat: health, plat: ia, near: [ios_health, ios_reminders], src: ["dr:medication:#3d5afe:#fff:square"]}
+- {id: fitbit, label: Fitbit, cat: health, plat: ia, near: [ios_health, google_fit], src: [di:fitbit, si:fitbit]}
+- {id: headspace, label: Headspace, cat: health, plat: ia, near: [calm], src: [di:headspace, si:headspace]}
+- {id: calm, label: Calm, cat: health, plat: ia, near: [headspace], src: ["dr:self_improvement:#2c6fd1:#fff:square"]}
+- {id: paypal, label: PayPal, cat: finance, plat: ia, near: [venmo], src: [di:paypal]}
+- {id: venmo, label: Venmo, cat: finance, plat: ia, near: [paypal, cash_app], src: [di:venmo, si:venmo]}
+- {id: cash_app, label: Cash App, cat: finance, plat: ia, near: [venmo], src: [di:cash-app, si:cashapp]}
+- {id: zelle, label: Zelle, cat: finance, plat: ia, src: [di:zelle, si:zelle]}
+- {id: chase, label: Chase, desk: Chase Mobile, aka: [Chase Bank], cat: finance, plat: ia, near: [wells_fargo, bank_of_america], src: [di:chase, si:chase]}
+- {id: wells_fargo, label: Wells Fargo, cat: finance, plat: ia, near: [chase], src: [di:wells-fargo, si:wellsfargo]}
+- {id: bank_of_america, label: BofA, desk: Bank of America, aka: [Bank of America], cat: finance, plat: ia, near: [chase], src: ["dr:account_balance:#012169:#ffffff:square"]}
+- {id: robinhood, label: Robinhood, cat: finance, plat: ia, src: [di:robinhood]}
+- {id: alexa, label: Alexa, desk: Amazon Alexa, aka: [Amazon Alexa, Echo], cat: home, plat: ia, near: [google_home, ios_home], src: [di:alexa]}
+- {id: smartthings, label: SmartThings, desk: Samsung SmartThings, cat: home, plat: ia, near: [google_home], src: [di:smartthings, si:smartthings]}
+- {id: philips_hue, label: Hue, desk: Philips Hue, aka: [Philips Hue], cat: home, plat: ia, near: [google_home, ios_home], src: [di:philips-hue, si:philipshue]}
+- {id: ring, label: Ring, aka: [Ring doorbell], cat: home, plat: ia, near: [google_home], src: [di:ring, si:ring]}
+- {id: kindle, label: Kindle, aka: [Amazon Kindle], cat: books, plat: iaw, near: [ios_books, audible], src: ["dr:menu_book:#232f3e:#ff9900:square"]}
+- {id: libby, label: Libby, cat: books, plat: ia, near: [kindle, ios_books], src: ["cs:Libby OverDrive icon", "cs:Libby app logo", "dr:local_library:#d6246e:#fff:square"]}
+- {id: nytimes, label: NYTimes, desk: The New York Times, aka: [New York Times, NYT], cat: news, plat: ia, near: [cnn, ios_news], src: [si:newyorktimes, di:new-york-times]}
+- {id: cnn, label: CNN, cat: news, plat: ia, near: [nytimes, ios_news], src: [di:cnn, si:cnn]}
+- {id: espn, label: ESPN, cat: news, plat: ia, src: ["cf:File:ESPN wordmark.svg"]}
+- {id: accuweather, label: AccuWeather, cat: utilities, plat: ia, near: [ios_weather], src: [di:accuweather, si:accuweather]}
+- {id: weather_channel, label: The Weather Channel, aka: [Weather Channel], cat: utilities, plat: ia, near: [ios_weather, accuweather], src: ["dr:cloud:#1e3a8a:#fff:square"]}
+- {id: zillow, label: Zillow, cat: shopping, plat: ia, src: [di:zillow, si:zillow]}
+- {id: ticketmaster, label: Ticketmaster, cat: entertainment, plat: ia, src: [di:ticketmaster, si:ticketmaster]}
+- {id: candy_crush, label: Candy Crush, desk: Candy Crush Saga, aka: [Candy Crush Saga], cat: games, plat: iaw, src: ["cs:Candy Crush Saga icon", "cs:Candy Crush Saga logo", "dr:cake:#e94e77:#fff:square"]}
+- {id: steam, label: Steam, cat: games, plat: wm, src: [di:steam, si:steam]}
+- {id: roblox, label: Roblox, cat: games, plat: iaw, src: [di:roblox, si:roblox]}
+- {id: samsung_internet, label: Internet, desk: Samsung Internet, aka: [Samsung Internet], cat: browser, plat: a, near: [chrome], src: [di:samsung-internet]}
+- {id: android_gallery, label: Gallery, aka: [Samsung Gallery], cat: photo, plat: a, near: [google_photos, android_camera], src: ["dr:photo_library:#e3422f:#fff"]}
+- {id: google_weather, label: Weather, desk: Google Weather, cat: utilities, plat: a, near: [google_maps, accuweather], src: ["cs:Google Weather icon", "cs:Pixel Weather icon", "dr:partly_cloudy_day:#4285f4:#fff"]}
+- {id: macos_calculator, label: Calculator, desk: Calculator, cat: utilities, plat: m, src: ["cf:File:Calculator Icon (macOS 27).png", "cs:Calculator icon macOS", "dr:calculate:#ff9500:#fff:square"]}
+- {id: macos_activity, label: Activity Monitor, cat: utilities, plat: m, src: ["cs:Activity Monitor icon macOS", "cs:Activity Monitor macOS", "dr:monitor_heart:#1c1c1e:#34c759:square"]}
+- {id: macos_screenshot, label: Screenshot, cat: utilities, plat: m, near: [macos_preview], src: ["cs:Screenshot macOS icon", "cs:Screenshot app icon macOS", "dr:screenshot_region:#6e6e73:#fff:square"]}
+- {id: macos_photobooth, label: Photo Booth, cat: photo, plat: m, near: [ios_photos, ios_facetime], src: ["cs:Photo Booth icon macOS", "cs:Photo Booth icon", "dr:photo_camera:#c7222a:#fff:square"]}
+- {id: windows_mediaplayer, label: Media Player, cat: video, plat: w, near: [vlc], src: ["cs:Windows Media Player 2022 icon", "cs:Media Player Windows 11 icon", "dr:play_arrow:#e8562b:#fff:square"]}
+- {id: windows_mail, label: Outlook (new), desk: Outlook (new), aka: [Mail, Windows Mail], cat: productivity, plat: w, near: [ms_outlook, gmail], src: [di:microsoft-outlook]}
+- {id: android_recorder, label: Recorder, desk: Pixel Recorder, cat: utilities, plat: a, src: ["cs:Google Recorder icon", "cs:Pixel Recorder icon", "dr:mic:#ea4335:#fff"]}
+- {id: google_assistant, label: Assistant, desk: Google Assistant, cat: utilities, plat: a, src: [di:google-assistant]}
+- {id: opentable, label: OpenTable, cat: food, plat: ia, near: [yelp], src: ["dr:restaurant:#da3743:#fff:square"]}
+- {id: strava, label: Strava, cat: health, plat: ia, near: [fitbit], src: [di:strava, si:strava]}
+- {id: wordle, label: NYT Games, aka: [Wordle], cat: games, plat: ia, src: ["cs:NYT Games app icon", si:newyorktimes, "dr:grid_view:#6aaa64:#fff:square"]}
+- {id: nest, label: Nest, desk: Google Nest, cat: home, plat: ia, near: [google_home], src: ["dr:thermostat:#ffffff:#4285f4:circle"]}
+- {id: bbc_news, label: BBC News, cat: news, plat: ia, near: [cnn], src: [di:bbc, "cs:BBC News 2019 logo", si:bbc]}
+- {id: capcut, label: CapCut, cat: photo, plat: ia, src: ["cs:CapCut logo", "cs:CapCut icon", "dr:movie_edit:#111111:#fff:square"]}
+- {id: lightroom, label: Lightroom, desk: Adobe Lightroom, cat: photo, plat: iawm, src: ["cs:Adobe Photoshop Lightroom CC logo", di:adobe-lightroom, "dr:photo_filter:#001e36:#31a8ff:square"]}
+- {id: photoshop, label: Photoshop, desk: Adobe Photoshop, cat: creative, plat: wm, src: ["cs:Adobe Photoshop CC icon", di:adobe-photoshop, "dr:brush:#001e36:#31a8ff:square"]}
+- {id: obs, label: OBS Studio, aka: [OBS], cat: video, plat: wm, src: [di:obs-studio, si:obsstudio]}
+- {id: be_my_eyes, label: Be My Eyes, cat: health, plat: ia, src: ["cs:Be My Eyes logo", "cs:Be My Eyes", "dr:visibility:#0b57d0:#fff:square"]}
+- {id: voice_access, label: Voice Access, cat: utilities, plat: a, src: ["dr:record_voice_over:#1a73e8:#fff"]}
+- {id: seeing_ai, label: Seeing AI, cat: health, plat: ia, src: ["dr:visibility:#5b2ca0:#fff:square"]}
+- {id: google_lens, label: Lens, desk: Google Lens, cat: utilities, plat: a, near: [android_camera], src: [di:google-lens, si:googlelens]}
+- {id: qr_scanner, label: QR Scanner, aka: [QR code reader], cat: utilities, plat: ia, near: [ios_camera], src: ["cs:QR code scanner icon", "cs:QR code icon", "dr:qr_code_scanner:#111111:#fff:square"]}
+- {id: windows_calendar, label: Calendar, desk: Calendar, cat: productivity, plat: w, near: [windows_clock, ms_outlook], src: ["cs:Windows Calendar app icon", "cs:Windows 10 Calendar icon", "dr:calendar_month:#0078d4:#fff:square"]}
+- {id: android_email, label: Email, desk: Email, aka: [Mail, Samsung Email], cat: productivity, plat: a, near: [gmail], src: ["cs:Samsung Email icon", "dr:mail:#e8453c:#fff"]}
+- {id: android_reminders, label: Reminders, desk: Reminders, aka: [Samsung Reminder], cat: productivity, plat: a, near: [google_keep], src: ["cs:Samsung Reminder icon", "dr:notifications_active:#3dbd7d:#fff"]}

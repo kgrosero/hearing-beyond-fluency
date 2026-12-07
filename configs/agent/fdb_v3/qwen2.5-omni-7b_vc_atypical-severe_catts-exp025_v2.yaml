@@ -1,0 +1,79 @@
+name: agent_qwen2.5-omni-7b_fdb_v3_vc_atypical-severe_catts-exp025_v2
+model: qwen2.5-omni-7b
+provider: qwen25_omni_7b
+mode: omni
+source: fdb_v3
+cond_tag: vc_atypical-severe_catts-exp025_v2
+input_manifest: manifests/conditions/fdb_v3_vc_atypical_severe_catts-exp025_v2.jsonl
+condition: vc_atypical
+severity: severe
+vc_model: catts-exp025
+states:
+- none
+- A
+- I
+- AI
+- C
+- AC
+- IC
+- AIC
+- K
+- AK
+- IK
+- AIK
+- V
+- AV
+- IV
+- AIV
+- W
+- AW
+- IW
+- AIW
+- CK
+- ACK
+- ICK
+- AICK
+- R
+- RR
+- AR
+- RI
+- D
+- E
+- AD
+- AE
+- EC
+- AEC
+- DC
+image_manifest: manifests/images/fdb_v3_v1.jsonl
+asr_tool:
+  name: parakeet-sapc-soup
+  hf_id: dys-asr/parakeet-rnnt-0.6b-all-syn-chunk-cutout-soup
+llm:
+  hf_id: Qwen/Qwen2.5-Omni-7B
+  served_name: qwen2.5-omni
+  vllm_args:
+  - --max-model-len
+  - '32768'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --enable-auto-tool-choice
+  - --tool-call-parser
+  - hermes
+  - --chat-template
+  - configs/eval/chat_templates/qwen2.5-omni-7b-tools.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 4, "image": 1, "video": 0}'
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 1024
+max_tool_rounds: 6
+top_logprobs: 5
+concurrency: 16
+seed: 0
+desc_manifests:
+- manifests/images/fdb_v3_desc_v1.jsonl
+asr_format: attach
+confirm_replies: text
+lenient_tool_parse: true
+wrap_bare_json: true

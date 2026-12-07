@@ -1,0 +1,56 @@
+asr_tool: parakeet-sapc-soup
+beds:
+  fdb:
+    actions: AICK
+    conditions:
+    - cond_tag: vc_typical_catts-exp025_ph2
+      condition: vc_typical
+      manifests:
+      - manifests/conditions/fdb_v3_vc_typical_catts-exp025_v1.jsonl
+      severity: null
+    - cond_tag: vc_atypical-mild_catts-exp025_v3_ph2
+      condition: vc_atypical
+      manifests:
+      - manifests/conditions/fdb_v3_vc_atypical_mild_catts-exp025_v3.jsonl
+      severity: mild
+    - cond_tag: vc_atypical-moderate_catts-exp025_v4_ph2
+      condition: vc_atypical
+      manifests:
+      - manifests/conditions/fdb_v3_vc_atypical_moderate_catts-exp025_v4.jsonl
+      severity: moderate
+    - cond_tag: vc_atypical-severe_catts-exp025_v4_ph2
+      condition: vc_atypical
+      manifests:
+      - manifests/conditions/fdb_v3_vc_atypical_severe_catts-exp025_v4.jsonl
+      severity: severe
+    image_manifests:
+    - manifests/images/fdb_v3_photo_v2.jsonl
+    max_requests: 3
+    max_tool_rounds: 6
+eval_max_tokens: 512
+llm:
+  hf_id: Qwen/Qwen3-Omni-30B-A3B-Instruct
+  served_name: qwen3-omni
+  vllm_args:
+  - --tensor-parallel-size
+  - '2'
+  - --dtype
+  - bfloat16
+  - --max-model-len
+  - '32768'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --enable-auto-tool-choice
+  - --tool-call-parser
+  - hermes
+  - --chat-template
+  - configs/eval/chat_templates/qwen3-omni-30b-a3b-instruct.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 4, "image": 1, "video": 0}'
+model: qwen2.5-omni-7b
+name: agentic_test_photo_v2_q3_v4
+seed: 0
+split: test
+oracle_llm:
+  qwen2.5: configs/agent/fdb_v3/qwen2.5-omni-7b_vc_atypical-severe_catts-exp025_v3.yaml
+eval_concurrency: 48

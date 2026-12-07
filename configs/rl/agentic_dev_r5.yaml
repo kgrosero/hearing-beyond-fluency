@@ -1,0 +1,60 @@
+name: agentic_dev_r5
+split: dev
+beds:
+  fdb:
+    actions: AIK
+    max_requests: 3
+    max_tool_rounds: 6
+    conditions:
+    - cond_tag: fdbdev_vc_typical
+      condition: vc_typical
+      severity: null
+      manifests:
+      - manifests/conditions/fdb_dev_vc_typical_catts-exp025_v1.jsonl
+    - cond_tag: fdbdev_vc_atypical-mild
+      condition: vc_atypical
+      severity: mild
+      manifests:
+      - manifests/conditions/fdb_dev_vc_atypical_mild_catts-exp025_v1.jsonl
+    - cond_tag: fdbdev_vc_atypical-moderate
+      condition: vc_atypical
+      severity: moderate
+      manifests:
+      - manifests/conditions/fdb_dev_vc_atypical_moderate_catts-exp025_v1.jsonl
+    - cond_tag: fdbdev_vc_atypical-severe
+      condition: vc_atypical
+      severity: severe
+      manifests:
+      - manifests/conditions/fdb_dev_vc_atypical_severe_catts-exp025_v1.jsonl
+    image_manifests:
+    - manifests/images/fdb_dev_photo_v4.jsonl
+    corrected:
+      eta: 0.2
+    choose_asr:
+    - parakeet-sapc-soup
+    - parakeet-sapc12-syn
+    - parakeet-unified-en
+    - whisper-large-v3
+eval_max_tokens: 512
+model: qwen2.5-omni-7b
+seed: 0
+asr_tool: parakeet-sapc-soup
+llm:
+  hf_id: Qwen/Qwen2.5-Omni-7B
+  served_name: qwen2.5-omni
+  vllm_args:
+  - --max-model-len
+  - '16384'
+  - --gpu-memory-utilization
+  - '0.88'
+  - --chat-template
+  - configs/eval/chat_templates/qwen2.5-omni-7b.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 1, "image": 1, "video": 0}'
+  - --max-num-batched-tokens
+  - '8192'
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.0
+max_seq_len: 7000

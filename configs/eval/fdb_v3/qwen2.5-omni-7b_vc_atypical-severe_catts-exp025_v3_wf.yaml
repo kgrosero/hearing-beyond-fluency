@@ -1,0 +1,40 @@
+name: fdb_v3_qwen2.5-omni-7b_vc_atypical-severe_catts-exp025_v3_wf
+model: qwen2.5-omni-7b
+provider: qwen25_omni_7b
+run: qwen2.5-omni-7b_vc_atypical-severe_catts-exp025_v3_wf
+mode: omni
+input_manifest: manifests/conditions/fdb_v3_vc_atypical_severe_catts-exp025_v3.jsonl
+condition: vc_atypical
+turns: 1
+llm:
+  hf_id: Qwen/Qwen2.5-Omni-7B
+  served_name: qwen2.5-omni
+  vllm_args:
+  - --max-model-len
+  - '32768'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --enable-auto-tool-choice
+  - --tool-call-parser
+  - hermes
+  - --chat-template
+  - configs/eval/chat_templates/qwen2.5-omni-7b-tools.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 4, "image": 0, "video": 0}'
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 1024
+max_tool_rounds: 6
+concurrency: 8
+seed: 0
+severity: severe
+vc_model: catts-exp025
+lenient_tool_parse: true
+segmenter: whole_file
+reuse_v2:
+  run: qwen2.5-omni-7b_vc_atypical-severe_catts-exp025_v2_wf
+  manifest: fdb_v3_vc_atypical_severe_catts-exp025_v2.jsonl
+  config: configs/eval/fdb_v3/qwen2.5-omni-7b_vc_atypical-severe_catts-exp025_v2_wf.yaml
+results_suffix: _v3
+rerun_only_rerendered: true

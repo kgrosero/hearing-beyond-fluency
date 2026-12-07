@@ -1,0 +1,56 @@
+name: agentic_test_q3_v4
+model: qwen2.5-omni-7b
+seed: 0
+split: test
+asr_tool: parakeet-sapc-soup
+beds:
+  ego4d:
+    actions: AIK
+    max_requests: 3
+    image_manifests:
+    - manifests/images/ego4d_cmd_test_v3.jsonl
+    source_manifests:
+    - manifests/source/ego4d_cmd_test_v3.jsonl
+    readings: $DATA_DIR/rl_cache/ego4d_readings_test_v4.jsonl
+    conditions:
+    - cond_tag: vc_typical_catts-exp025_v4
+      condition: vc_typical
+      severity: null
+      manifests:
+      - manifests/conditions/ego4d_cmd_test_vc_typical_catts-exp025_v4.jsonl
+    - cond_tag: vc_atypical-mild_catts-exp025_v4
+      condition: vc_atypical
+      severity: mild
+      manifests:
+      - manifests/conditions/ego4d_cmd_test_vc_atypical_mild_catts-exp025_v4.jsonl
+    - cond_tag: vc_atypical-moderate_catts-exp025_v4
+      condition: vc_atypical
+      severity: moderate
+      manifests:
+      - manifests/conditions/ego4d_cmd_test_vc_atypical_moderate_catts-exp025_v4.jsonl
+    - cond_tag: vc_atypical-severe_catts-exp025_v4
+      condition: vc_atypical
+      severity: severe
+      manifests:
+      - manifests/conditions/ego4d_cmd_test_vc_atypical_severe_catts-exp025_v4.jsonl
+llm:
+  hf_id: Qwen/Qwen3-Omni-30B-A3B-Instruct
+  served_name: qwen3-omni
+  vllm_args:
+  - --tensor-parallel-size
+  - '2'
+  - --dtype
+  - bfloat16
+  - --max-model-len
+  - '32768'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --enable-auto-tool-choice
+  - --tool-call-parser
+  - hermes
+  - --chat-template
+  - configs/eval/chat_templates/qwen3-omni-30b-a3b-instruct.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 4, "image": 1, "video": 0}'
+eval_max_tokens: 512
+eval_concurrency: 48

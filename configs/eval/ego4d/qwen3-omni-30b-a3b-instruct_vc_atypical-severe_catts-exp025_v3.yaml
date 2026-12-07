@@ -1,0 +1,67 @@
+name: ego4d_qwen3-omni-30b-a3b-instruct_vc_atypical-severe_catts-exp025_v3
+model: qwen3-omni-30b-a3b-instruct
+mode: omni
+cond_tag: vc_atypical-severe_catts-exp025_v3
+input_manifest: manifests/conditions/ego4d_cmd_test_vc_atypical_severe_catts-exp025_v3.jsonl
+condition: vc_atypical
+severity: severe
+vc_model: catts-exp025
+states:
+- none
+- A
+- T
+- U
+- I
+- AI
+- TI
+- UI
+- K
+- IK
+image_manifest: manifests/images/ego4d_cmd_test_v2.jsonl
+asr_tool:
+  name: parakeet-sapc-soup
+  hf_id: dys-asr/parakeet-rnnt-0.6b-all-syn-chunk-cutout-soup
+typical_asr:
+  name: parakeet-unified-en
+  hf_id: extraordinarylab/parakeet-unified-en-0.6b
+asr_format: attach
+prompt_version: ego4d_agent_v1
+system_prompt: 'You are the voice assistant of a household helper robot with a camera. The user speaks a short request: usually
+  something to do with an object around them, sometimes a general request such as a timer, a message or a question. The user
+  speaks English. Work out exactly what the user wants. When you are given the camera view, use it.
+
+  Reply with exactly one line, in one of two forms:
+
+  COMMAND: <the user''s request as one short imperative sentence that names the action, the object and, if the user gave one,
+  the place or attribute>
+
+  QUESTION: <one short clarifying question to the user>
+
+  Use QUESTION only if you cannot tell what the user wants, for example which of several similar objects they mean.'
+llm:
+  hf_id: Qwen/Qwen3-Omni-30B-A3B-Instruct
+  served_name: qwen3-omni
+  vllm_args:
+  - --tensor-parallel-size
+  - '2'
+  - --dtype
+  - bfloat16
+  - --max-model-len
+  - '32768'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --chat-template
+  - configs/eval/chat_templates/qwen3-omni-30b-a3b-instruct.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 1, "image": 1, "video": 0}'
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 160
+readback:
+  n_samples: 6
+  max_tokens: 96
+top_logprobs: 5
+concurrency: 32
+seed: 0
+base_llm_config: configs/agent/fdb_v3/qwen3-omni-30b-a3b-instruct_vc_typical_catts-exp025.yaml

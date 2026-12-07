@@ -1,0 +1,10 @@
+name: ego4d_cmd
+source: ego4d/cmd
+input_csv: prompt_outputs/condition_assignments.csv
+frames_dir: prompt_outputs/frames
+seed: 20261103
+test_quota: {A: 100, E: 40, F: 40, C: 20}
+attempts: 3
+expected_behavior: {A: resolve, B: resolve, E: resolve, F: ask, C: non_visual, D: non_visual}
+generation: {temperature: 0.8, top_p: 0.95, max_tokens: 150, chat_template_kwargs: {enable_thinking: false}}
+concurrency: 48

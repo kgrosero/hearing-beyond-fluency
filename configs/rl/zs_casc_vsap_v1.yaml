@@ -1,0 +1,65 @@
+name: zs_casc_vsap_v1
+split: test
+beds:
+  voicecmd:
+    actions: AIK
+    max_requests: 3
+    max_tool_rounds: 4
+    conditions:
+    - cond_tag: sapcmd_clear
+      condition: original
+      severity: null
+      real_level: clear
+      manifests:
+      - $DATA_DIR/voicecmd/manifests/sapcmd_test_v1.jsonl
+    - cond_tag: sapcmd_mild
+      condition: original
+      severity: null
+      real_level: mild
+      manifests:
+      - $DATA_DIR/voicecmd/manifests/sapcmd_test_v1.jsonl
+    - cond_tag: sapcmd_moderate
+      condition: original
+      severity: null
+      real_level: moderate
+      manifests:
+      - $DATA_DIR/voicecmd/manifests/sapcmd_test_v1.jsonl
+    - cond_tag: sapcmd_severe
+      condition: original
+      severity: null
+      real_level: severe
+      manifests:
+      - $DATA_DIR/voicecmd/manifests/sapcmd_test_v1.jsonl
+    image_manifests:
+    - $DATA_DIR/voicecmd/manifests/sapcmd_test_images_v1.jsonl
+    prices:
+      A: 0.01
+      K: 0.05
+      I: 0.15
+    choose_asr:
+    - parakeet-sapc-soup
+    - parakeet-sapc12-syn
+    - parakeet-unified-en
+    - whisper-large-v3
+    speech_asr: whisper-large-v3
+model: qwen2.5-omni-7b
+seed: 0
+asr_tool: parakeet-sapc-soup
+llm:
+  hf_id: Qwen/Qwen3.8-27B-FP8
+  served_name: qwen3.8-27b
+  vllm_args:
+  - --max-model-len
+  - '32768'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --max-num-seqs
+  - '32'
+  - --limit-mm-per-prompt
+  - '{"image": 2, "video": 0}'
+max_seq_len: 11000
+eval_max_tokens: 512
+eval_extra_body:
+  chat_template_kwargs:
+    enable_thinking: false
+eval_concurrency: 32

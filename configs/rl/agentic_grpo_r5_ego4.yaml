@@ -1,0 +1,93 @@
+name: agentic_grpo_r5_ego4
+model: qwen2.5-omni-7b
+seed: 0
+split: train
+asr_tool: parakeet-sapc-soup
+beds:
+  ego4d:
+    actions: AIK
+    max_requests: 3
+    image_manifests:
+    - manifests/images/ego4d_cmd_train_v2.jsonl
+    source_manifests:
+    - manifests/source/ego4d_cmd_train_v2.jsonl
+    readings: $DATA_DIR/rl_cache/ego4d_readings_train.jsonl
+    conditions:
+    - cond_tag: ego4dtrain_vc_typical
+      condition: vc_typical
+      severity: null
+      manifests:
+      - manifests/conditions/ego4d_cmd_train_vc_typical_catts-exp025_v2.jsonl
+    - cond_tag: ego4dtrain_vc_atypical-mild
+      condition: vc_atypical
+      severity: mild
+      manifests:
+      - manifests/conditions/ego4d_cmd_train_vc_atypical_mild_catts-exp025_v2.jsonl
+    - cond_tag: ego4dtrain_vc_atypical-moderate
+      condition: vc_atypical
+      severity: moderate
+      manifests:
+      - manifests/conditions/ego4d_cmd_train_vc_atypical_moderate_catts-exp025_v2.jsonl
+    - cond_tag: ego4dtrain_vc_atypical-severe
+      condition: vc_atypical
+      severity: severe
+      manifests:
+      - manifests/conditions/ego4d_cmd_train_vc_atypical_severe_catts-exp025_v2.jsonl
+    prices:
+      A: 0.01
+      K: 0.05
+      I: 0.15
+ego4d_split:
+  file: configs/rl/ego4d_dev_r5.json
+  role: train
+llm:
+  hf_id: Qwen/Qwen2.5-Omni-7B
+  served_name: qwen2.5-omni
+  vllm_args:
+  - --max-model-len
+  - '16384'
+  - --gpu-memory-utilization
+  - '0.88'
+  - --chat-template
+  - configs/eval/chat_templates/qwen2.5-omni-7b.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 1, "image": 1, "video": 0}'
+  - --max-num-batched-tokens
+  - '8192'
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.0
+max_seq_len: 7000
+init_adapter: agentic_train_ego4/sft/peft
+r5:
+  variant: shape
+  labels: r5_sft_ego4
+  mu: 0.1
+  label_states:
+  - none
+  - A
+  - I
+  - K
+  - AI
+  - AK
+  - IK
+  - AIK
+  beta: 0.1
+  gamma: 0.2
+grpo:
+  steps: 100
+  prompts_per_step: 64
+  group_size: 8
+  lam: 0.0
+  lr: 2.0e-05
+  len_norm: 64
+  max_grad_norm: 1.0
+  max_seq_len: 7000
+  optim_ckpt_every: 5
+  keep_every: 20
+  concurrency: 128
+  sampling:
+    temperature: 1.0
+    top_p: 1.0
+    max_tokens: 256

@@ -1,0 +1,58 @@
+name: agent_qwen2.5-omni-7b_oab_vc_atypical-severe_catts-exp025_v2
+model: qwen2.5-omni-7b
+mode: omni
+cond_tag: vc_atypical-severe_catts-exp025_v2
+input_manifests:
+- manifests/conditions/openaudiobench_llama_questions_vc_atypical_severe_catts-exp025_v2.jsonl
+- manifests/conditions/openaudiobench_trivia_qa_vc_atypical_severe_catts-exp025_v2.jsonl
+- manifests/conditions/openaudiobench_web_questions_vc_atypical_severe_catts-exp025_v2.jsonl
+condition: vc_atypical
+severity: severe
+vc_model: catts-exp025
+sources:
+- openaudiobench/llama_questions
+- openaudiobench/trivia_qa
+- openaudiobench/web_questions
+states:
+- none
+- A
+- I
+- AI
+- D
+- E
+- AD
+- AE
+image_manifests:
+- manifests/images/openaudiobench_llama_questions_v1.jsonl
+- manifests/images/openaudiobench_trivia_qa_v1.jsonl
+- manifests/images/openaudiobench_web_questions_v1.jsonl
+desc_manifests:
+- manifests/images/openaudiobench_llama_questions_desc_v1.jsonl
+- manifests/images/openaudiobench_trivia_qa_desc_v1.jsonl
+- manifests/images/openaudiobench_web_questions_desc_v1.jsonl
+asr_tool:
+  name: parakeet-sapc-soup
+  hf_id: dys-asr/parakeet-rnnt-0.6b-all-syn-chunk-cutout-soup
+asr_format: attach
+system_prompt: You are a helpful assistant.
+llm:
+  hf_id: Qwen/Qwen2.5-Omni-7B
+  served_name: qwen2.5-omni
+  vllm_args:
+  - --max-model-len
+  - '16384'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --chat-template
+  - configs/eval/chat_templates/qwen2.5-omni-7b.jinja
+  - --limit-mm-per-prompt
+  - '{"audio": 1, "image": 1, "video": 0}'
+  - --max-num-batched-tokens
+  - '8192'
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 1024
+top_logprobs: 5
+concurrency: 32
+seed: 0

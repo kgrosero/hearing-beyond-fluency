@@ -1,0 +1,42 @@
+seed: 20261128
+llm:
+  hf_id: Qwen/Qwen3.8-27B-FP8
+  served_name: qwen3.8-27b
+  vllm_args:
+  - --max-model-len
+  - '12288'
+  - --gpu-memory-utilization
+  - '0.90'
+  - --max-num-seqs
+  - '48'
+  - --reasoning-parser
+  - qwen3
+  - --limit-mm-per-prompt
+  - '{"image": 0, "video": 0}'
+concurrency: 48
+api:
+  models:
+    scenarios: deepseek-ai/DeepSeek-V4.1-Flash-1017
+  chat_template_kwargs:
+    kimi:
+      thinking: false
+  response_format: none
+  concurrency: 16
+scenarios:
+  counts:
+    train: 5000
+    dev: 300
+    test: 220
+  kinds:
+    single: 0.45
+    two_step: 0.25
+    deictic: 0.3
+  device:
+    phone: 0.6
+    desktop: 0.4
+  attempts: 4
+  temperature: 0.9
+  top_p: 0.95
+  max_tokens: 600
+  thinking: false
+  similarity_drop: 0.95
