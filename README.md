@@ -35,9 +35,7 @@ before it calls the task's tools. A third request, **K** ("did you say ...?" ove
 | `configs/` | the configs of the paper runs (`docs/PAPER_RUNS.md` maps them to the paper) |
 | `scripts/` | stage launchers (`fdb.sh`, `ego4d.sh`, `voicecmd.sh`, `zeroshot.sh`, ...) and a Slurm wrapper |
 
-**Not included.** Speech generation (the atypical and control speech of the test beds and training sets was synthesized
-by voice cloning; that pipeline is not released), dataset download and preparation, audio, images, manifests, model
-checkpoints and results. Every step here starts from test-bed manifests and audio that you supply
+Every step here starts from test-bed manifests and audio that you supply
 (`docs/DATA_FORMAT.md`). The training-sample generators produce text, tool calls, device states and screenshots only.
 
 ## Setup
